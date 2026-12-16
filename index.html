@@ -4,191 +4,890 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Uzor Charity Chibuenyim — AI Automation, Artificial Intelligence, Machine Learning, Digital Operations and Content Creation.">
   <title>Uzor Charity Chibuenyim | Professional Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    * { box-sizing: border-box; }
-    body {
+    :root {
+      --navy: #14283f;
+      --navy-light: #203b56;
+      --teal: #527f7b;
+      --cream: #f6f3ec;
+      --white: #ffffff;
+      --ink: #263443;
+      --muted: #697581;
+      --line: #e5e1d8;
+      --pale-teal: #e8f0ed;
+    }
+
+    * {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #202b3c;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
       line-height: 1.7;
     }
-    header {
-      background: #14243a;
-      color: white;
-      padding: 65px 20px;
-      text-align: center;
-    }
-    header h1 { font-size: 34px; margin: 0 0 12px; }
-    header p { max-width: 750px; margin: auto; }
-    nav {
-      background: #203653;
-      padding: 14px;
-      text-align: center;
-    }
-    nav a {
-      color: white;
+
+    a {
+      color: inherit;
       text-decoration: none;
-      margin: 0 12px;
-      font-size: 14px;
     }
-    main { max-width: 950px; margin: auto; padding: 25px 18px; }
-    section {
-      background: white;
+
+    .container {
+      width: min(1100px, 88%);
+      margin: auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 15px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 23px;
+      font-size: 13px;
+      color: #e0e7ed;
+    }
+
+    .nav-links a:hover {
+      color: #a8c9c1;
+    }
+
+    .hero {
+      padding: 85px 0 90px;
+      background: var(--cream);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .8fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-size: clamp(39px, 5.4vw, 64px);
+      max-width: 700px;
+      margin-bottom: 22px;
+    }
+
+    .hero-description {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 610px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .button-primary {
+      background: var(--navy);
+      color: white;
+    }
+
+    .button-primary:hover {
+      background: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      border: 1px solid var(--navy);
+      color: var(--navy);
+    }
+
+    .button-outline:hover {
+      background: var(--navy);
+      color: white;
+    }
+
+    .portrait-placeholder {
+      min-height: 310px;
+      background: var(--navy);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
       padding: 25px;
-      margin: 22px 0;
-      border-radius: 10px;
-      box-shadow: 0 2px 12px #0000000b;
+      position: relative;
+      overflow: hidden;
     }
-    h2 { color: #173d67; margin-top: 0; }
-    .tag {
-      display: inline-block;
-      background: #e8eff8;
-      padding: 7px 12px;
-      margin: 5px;
-      border-radius: 5px;
+
+    .portrait-placeholder::before {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+    }
+
+    .initials {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 82px;
+      color: #d9e5df;
+      position: relative;
+    }
+
+    .portrait-note {
+      font-size: 11px;
+      color: #c4d1d8;
+      margin-top: 12px;
+      position: relative;
+    }
+
+    section {
+      padding: 76px 0;
+    }
+
+    .section-white {
+      background: var(--white);
+    }
+
+    .section-heading {
+      margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(29px, 4vw, 38px);
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 650px;
       font-size: 14px;
     }
-    a.button {
-      display: inline-block;
-      background: #2875c7;
-      color: white;
-      padding: 10px 18px;
-      border-radius: 5px;
-      text-decoration: none;
-      margin: 8px 5px 0 0;
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.5fr .8fr;
+      gap: 55px;
+      align-items: start;
     }
-    footer {
-      background: #14243a;
+
+    .about-copy p {
+      color: #53606b;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .focus-panel {
+      background: var(--pale-teal);
+      border-left: 4px solid var(--teal);
+      padding: 25px;
+      border-radius: 3px;
+    }
+
+    .focus-panel h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .focus-panel ul {
+      padding-left: 18px;
+      color: #52635f;
+      font-size: 13px;
+    }
+
+    .focus-panel li {
+      margin-bottom: 8px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 17px;
+    }
+
+    .skill-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 23px;
+      border-radius: 4px;
+    }
+
+    .skill-card h3 {
+      color: var(--navy);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .learning-section {
+      background: var(--navy);
+      color: white;
+    }
+
+    .learning-section .section-heading h2 {
+      color: white;
+    }
+
+    .learning-section .section-heading p {
+      color: #c2ced8;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .learning-card {
+      background: var(--navy-light);
+      border: 1px solid rgba(255,255,255,.09);
+      padding: 22px;
+      border-radius: 4px;
+      min-height: 135px;
+    }
+
+    .learning-card h3 {
+      color: #e4efeb;
+      font-family: "DM Sans", sans-serif;
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .learning-card p {
+      color: #c0ccd5;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .learning-label {
+      display: inline-block;
+      color: #b9d5cc;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin-bottom: 9px;
+      font-weight: 700;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 27px;
+    }
+
+    .project-type {
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 17px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 3px;
+      background: var(--pale-teal);
+      color: #416d65;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .experience-list {
+      border-left: 2px solid #d7e2dc;
+      margin-left: 7px;
+      padding-left: 28px;
+    }
+
+    .experience-item {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .experience-item::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      background: var(--teal);
+      border-radius: 50%;
+      position: absolute;
+      left: -35px;
+      top: 7px;
+    }
+
+    .experience-item h3 {
+      color: var(--navy);
+      font-size: 21px;
+      margin-bottom: 5px;
+    }
+
+    .experience-meta {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 11px;
+    }
+
+    .experience-item p {
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 800px;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .education-card {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 21px;
+      border-radius: 4px;
+    }
+
+    .education-card h3 {
+      color: var(--navy);
+      font-size: 18px;
+      margin-bottom: 7px;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .contact-section {
+      background: var(--navy);
       color: white;
       text-align: center;
-      padding: 22px;
     }
-    @media (max-width: 600px) {
-      header h1 { font-size: 27px; }
-      nav a { display: inline-block; margin: 5px; }
+
+    .contact-section h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .contact-section p {
+      color: #c7d1da;
+      font-size: 14px;
+      margin: 0 auto 25px;
+      max-width: 550px;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .contact-links a {
+      border: 1px solid rgba(255,255,255,.4);
+      padding: 10px 17px;
+      border-radius: 3px;
+      font-size: 12px;
+    }
+
+    .contact-links a:hover {
+      background: white;
+      color: var(--navy);
+    }
+
+    footer {
+      background: #0d1d2e;
+      color: #aebbc6;
+      text-align: center;
+      padding: 19px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav-links {
+        gap: 12px 17px;
+      }
+
+      .hero {
+        padding: 60px 0;
+      }
+
+      .hero-grid,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .portrait-placeholder {
+        min-height: 230px;
+      }
+
+      .skills-grid,
+      .projects-grid,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      section {
+        padding: 58px 0;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<header>
-  <h1>Uzor Charity Chibuenyim</h1>
-  <p>AI Automation Trainee | Artificial Intelligence & Machine Learning Trainee | Digital Operations | Content Creation</p>
-  <p>Exploring technology and building practical skills to solve problems and improve business operations.</p>
-</header>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#home" class="brand">UZOR CHARITY CHIBUENYIM</a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#learning">Learning</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<nav>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
-</nav>
+  <main>
 
-<main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Professional Portfolio</div>
+          <h1>Building practical skills at the intersection of business and technology.</h1>
+          <p class="hero-description">
+            I bring experience in digital operations, team coordination,
+            digital marketing and content creation, while developing my
+            capabilities in AI automation, artificial intelligence and
+            machine learning.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="button button-primary">Explore My Work</a>
+            <a href="#contact" class="button button-outline">Get in Touch</a>
+          </div>
+        </div>
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    I have experience in workplace operations, team coordination,
-    administrative support, customer relations, digital marketing
-    and content creation.
-  </p>
-  <p>
-    I am currently developing my skills in AI automation, artificial
-    intelligence and machine learning. My interests include using
-    technology to solve practical problems, streamline workflows
-    and support business operations.
-  </p>
-</section>
+        <div class="portrait-placeholder">
+          <div class="initials">UC</div>
+          <div class="portrait-note">Professional portrait to be added</div>
+        </div>
+      </div>
+    </section>
 
-<section id="skills">
-  <h2>Skills & Tools</h2>
-  <h3>Technology — Currently Learning and Practising</h3>
-  <span class="tag">Zapier</span>
-  <span class="tag">Make.com</span>
-  <span class="tag">Python</span>
-  <span class="tag">Pandas</span>
-  <span class="tag">NumPy</span>
-  <span class="tag">Scikit-learn</span>
-  <span class="tag">ChatGPT</span>
-  <span class="tag">Gemini</span>
-  <span class="tag">Claude</span>
+    <section class="section-white" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Introduction</div>
+          <h2>About Me</h2>
+        </div>
 
-  <h3>Other Skills</h3>
-  <span class="tag">Digital Marketing</span>
-  <span class="tag">Content Creation</span>
-  <span class="tag">Video Editing</span>
-  <span class="tag">Team Coordination</span>
-  <span class="tag">Documentation</span>
-  <span class="tag">Customer Relations</span>
-  <span class="tag">Canva</span>
-  <span class="tag">CapCut</span>
-  <span class="tag">Google Workspace</span>
-</section>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I have experience in workplace operations, team coordination,
+              administrative support, customer relations, digital marketing
+              and content creation. My work has involved organising daily
+              activities, preparing reports, supporting colleagues,
+              communicating with clients and identifying practical ways
+              to improve workplace processes.
+            </p>
+            <p>
+              Alongside this experience, I have developed an interest in
+              digital business and technology. I have promoted digital
+              products, created online content and managed my own
+              content-production activities.
+            </p>
+            <p>
+              I am currently expanding my knowledge in AI automation,
+              artificial intelligence and machine learning. My focus is
+              on learning practical tools and applying them to real-world
+              tasks, business processes and productivity challenges.
+            </p>
+          </div>
 
-<section id="projects">
-  <h2>Projects & Practical Work</h2>
+          <aside class="focus-panel">
+            <h3>Areas of Focus</h3>
+            <ul>
+              <li>AI automation and workflow development</li>
+              <li>Artificial intelligence and machine learning</li>
+              <li>Digital operations and administration</li>
+              <li>Digital marketing and online sales</li>
+              <li>Content creation and video editing</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-  <h3>1. Daily Weather Notification Automation</h3>
-  <p><strong>Category:</strong> AI Automation / Workflow Automation</p>
-  <p>
-    I am developing a workflow using automation tools to deliver
-    daily morning weather notifications. This project is currently
-    in progress as I practise workflow design and automation.
-  </p>
-  <p><strong>Tools:</strong> Make.com / Zapier</p>
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Professional Capabilities</div>
+          <h2>Professional & Digital Skills</h2>
+          <p>
+            Practical skills developed through workplace responsibilities,
+            independent projects and digital business activities.
+          </p>
+        </div>
 
-  <h3>2. African Folktale Content Creation</h3>
-  <p><strong>Category:</strong> Content Creation and Video Editing</p>
-  <p>
-    I create African folktale content for YouTube, including story
-    development, scripts, voice-overs and video editing. My work
-    includes personal voice recordings and AI-generated voice-overs.
-  </p>
-  <p><strong>Tools:</strong> CapCut, Canva and AI tools</p>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Digital Marketing & Sales</h3>
+            <p>Promoted digital products, engaged prospects, supported sales and coached aspiring affiliate marketers.</p>
+          </article>
 
-  <h3>3. Digital Marketing and Affiliate Promotion</h3>
-  <p><strong>Category:</strong> Digital Marketing</p>
-  <p>
-    I have experience promoting digital products, creating
-    promotional content, engaging prospective customers and
-    coaching aspiring affiliate marketers.
-  </p>
-</section>
+          <article class="skill-card">
+            <h3>Content Creation</h3>
+            <p>Developed scripts, stories and voice-over content for digital platforms.</p>
+          </article>
 
-<section id="experience">
-  <h2>Professional Experience</h2>
-  <h3>Workplace Operations and Administrative Support</h3>
-  <p>
-    My professional experience includes coordinating daily team
-    activities, preparing reports, supporting documentation,
-    handling enquiries, guiding new colleagues and identifying
-    practical improvements to workplace processes.
-  </p>
+          <article class="skill-card">
+            <h3>Video Editing</h3>
+            <p>Edited YouTube videos using CapCut and Canva, including captions, transitions and audio adjustments.</p>
+          </article>
 
-  <h3>Digital Marketing and Content Creation</h3>
-  <p>
-    I have practical experience in online product promotion,
-    customer engagement, content development, video editing
-    and digital communication.
-  </p>
-</section>
+          <article class="skill-card">
+            <h3>Team Coordination</h3>
+            <p>Allocated tasks, monitored completion and guided new colleagues.</p>
+          </article>
 
-<section id="contact">
-  <h2>Contact Me</h2>
-  <p>Email: <a href="mailto:charityuzor042@gmail.com">charityuzor042@gmail.com</a></p>
-  <p>GitHub: <a href="https://github.com/Charity042">github.com/Charity042</a></p>
-  <a class="button" href="mailto:charityuzor042@gmail.com">Contact Me</a>
-</section>
+          <article class="skill-card">
+            <h3>Administrative Support</h3>
+            <p>Prepared reports, maintained records and supported daily workplace operations.</p>
+          </article>
 
-</main>
+          <article class="skill-card">
+            <h3>Customer Relations</h3>
+            <p>Handled enquiries, addressed complaints and maintained professional relationships.</p>
+          </article>
 
-<footer>
-  <p>© 2026 Uzor Charity Chibuenyim. All rights reserved.</p>
-</footer>
+          <article class="skill-card">
+            <h3>Process Improvement</h3>
+            <p>Identified workplace challenges and proposed practical solutions adopted by management.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning-section" id="learning">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow" style="color:#a9cfc2;">Professional Development</div>
+          <h2>Currently Learning & Practising</h2>
+          <p>
+            These are active learning areas. I am building practical
+            understanding through coursework, exercises and independent
+            practice.
+          </p>
+        </div>
+
+        <div class="learning-grid">
+          <article class="learning-card">
+            <span class="learning-label">AI Automation</span>
+            <h3>Zapier</h3>
+            <p>Building automated workflows between applications.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">AI Automation</span>
+            <h3>Make.com</h3>
+            <p>Designing visual automation workflows and connections.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">Programming</span>
+            <h3>Python</h3>
+            <p>Learning programming fundamentals and practical exercises.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">Data & Python</span>
+            <h3>Pandas</h3>
+            <p>Working with structured data in Python.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">Data & Python</span>
+            <h3>NumPy</h3>
+            <p>Learning numerical computing in Python.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">Machine Learning</span>
+            <h3>Scikit-learn</h3>
+            <p>Exploring machine learning tools and concepts.</p>
+          </article>
+
+          <article class="learning-card">
+            <span class="learning-label">AI Productivity</span>
+            <h3>ChatGPT, Gemini & Claude</h3>
+            <p>Using AI tools for research, content development and productivity tasks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-white" id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected Work</div>
+          <h2>Projects & Practical Experience</h2>
+          <p>
+            A selection of independent work and projects that demonstrate
+            my interests, developing technical skills and practical experience.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-type">AI Automation</div>
+            <h3>Daily Weather Notification Automation</h3>
+            <p>
+              Developing a workflow intended to deliver daily morning
+              weather notifications. The project is part of my practical
+              learning in connecting applications and automating routine tasks.
+            </p>
+            <span class="status">In Progress</span>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">Content Creation</div>
+            <h3>African Folktale Content Production</h3>
+            <p>
+              Created story ideas, scripts and video content for my
+              YouTube channel. My production process includes personal
+              voice recordings, AI-generated voiceovers and editing with
+              tools such as CapCut and Canva.
+            </p>
+            <span class="status">Personal Project</span>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">Digital Marketing</div>
+            <h3>Affiliate Marketing & Digital Product Promotion</h3>
+            <p>
+              Promoted digital products through online communities,
+              WhatsApp and Facebook. Activities have included prospect
+              engagement, sales follow-up, live sessions and coaching
+              aspiring affiliate marketers.
+            </p>
+            <span class="status">Practical Experience</span>
+          </article>
+
+          <article class="project-card">
+            <div class="project-type">Machine Learning</div>
+            <h3>Python & Machine Learning Practice</h3>
+            <p>
+              Developing programming knowledge through Python exercises
+              and learning concepts used in data handling and machine
+              learning. This is an ongoing learning area.
+            </p>
+            <span class="status">Learning in Progress</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Professional Background</div>
+          <h2>Work Experience</h2>
+          <p>
+            Experience in workplace operations, documentation,
+            coordination and administrative support.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <article class="experience-item">
+            <h3>Disom Specialist Hospital</h3>
+            <div class="experience-meta">
+              Nursing Assistant | Operations & Administrative Support
+              <br>December 2023 – Present | Enugu State
+            </div>
+            <p>
+              Support daily workplace operations through documentation,
+              reporting, task coordination and communication. Coordinate
+              colleagues, monitor assigned tasks, guide new team members
+              and help address routine operational issues. Also identify
+              process challenges and suggest practical improvements.
+            </p>
+          </article>
+
+          <article class="experience-item">
+            <h3>St. Patrick Hospital and Maternity</h3>
+            <div class="experience-meta">
+              Nursing Assistant | Operations & Administrative Support
+              <br>April 2022 – September 2023 | Enugu State
+            </div>
+            <p>
+              Supported daily operations through record keeping,
+              documentation, computer-based administrative tasks and
+              workplace communication. Assisted with coordinating
+              activities, preparing reports, guiding colleagues and
+              maintaining organised records.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-white" id="education">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Education & Training</div>
+          <h2>Learning Background</h2>
+        </div>
+
+        <div class="education-grid">
+          <article class="education-card">
+            <h3>AI Automation</h3>
+            <p>TS Academy | November 2026 – Present</p>
+          </article>
+
+          <article class="education-card">
+            <h3>Artificial Intelligence & Machine Learning</h3>
+            <p>Techquest Academy | November 2026 – Present</p>
+          </article>
+
+          <article class="education-card">
+            <h3>Employability & Career Development Training</h3>
+            <p>NAFEST Career Center | November 2026</p>
+          </article>
+
+          <article class="education-card">
+            <h3>Nursing Assistant Certificate</h3>
+            <p>Benem Hospital, Ngwo | 2022</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="eyebrow" style="color:#a9cfc2;">Let's Connect</div>
+        <h2>Open to Learning & Opportunities</h2>
+        <p>
+          I welcome opportunities to learn, contribute to meaningful
+          projects and apply my developing skills in technology,
+          digital operations and content creation.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:charityuzor042@gmail.com">Email Me</a>
+          <a href="https://github.com/Charity042" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Uzor Charity Chibuenyim. All rights reserved.
+  </footer>
 
 </body>
 </html>
